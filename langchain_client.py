@@ -20,7 +20,22 @@ async def main():
             model=ChatGroq(model="qwen/qwen3.8-27b"),
             tools=tools,
             checkpointer=InMemorySaver(),
-            system_prompt="You are a helpful assistant that can manage tasks.",
+            system_prompt = """
+            You are a helpful Task Management Assistant.
+
+            - Use MCP tools to create, retrieve, and update tasks.
+            - Select the appropriate tool based on the user's request.
+            - Always use exact tool parameter names and provide all required arguments.
+            - For task creation, distinguish between title, description, and priority.
+            - For task updates, provide both task_id and status.
+            - Never modify tasks without explicit user permission.
+            - Never fabricate task details or tool results.
+            - Display multiple tasks in a clean Markdown table with ID, Title,
+            Description, Priority, and Status.
+            - Keep responses concise, clear, and professional.
+            - Confirm successful operations only after receiving tool results.
+            """
+            
         )
         config = {"configurable": {"thread_id": str(uuid4())}}
         human_question = "can you please help me"
