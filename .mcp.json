@@ -1,0 +1,10 @@
+{
+    "mcpServers":
+    {
+        "mcp_server_apl": 
+        {
+            "type": "http",
+            "url": "http://localhost:8030/mcp"
+        }
+    }
+}
