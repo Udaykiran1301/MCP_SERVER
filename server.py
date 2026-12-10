@@ -4,6 +4,7 @@ from uuid import uuid4
 from fastmcp import FastMCP
 from database import (
     get_all_tasks,
+    init_db,
     save_task,
     update_task_status_in_db
 )
@@ -50,6 +51,7 @@ def update_task_status(task_id:str, status:Literal["todo","inprogress","done"]) 
 
 
 if __name__ == "__main__":
+    init_db()
     mcp.run(transport="http", port=8030)
     
 
